@@ -1,13 +1,13 @@
-# 影刃？不对，这是来交界地打铁的狼！（长牙＋只狼弹刀动作 · v145 完整版）
+# 影刃？不对，这是来交界地打铁的狼！（长牙＋只狼弹刀动作 · 2.6.1 v146 完整版）
 
 <p align="center">
   <img src="icon.png" alt="影刃 · 只狼弹刀重做图标" width="320">
 </p>
 
 > **重要提示：创意工坊无法直装本扩展，请在本页下载一键补丁包！**  
-> 本扩展需要写入 `scene-assets/chr/c0000*.anibnd.dcx`（9 套只狼方向弹刀动作）、`scene-assets/action/script/c0000.hks`（连弹与方向分支脚本）、`scene-assets/regulation.bin`（连弹特效 `SpEffectParam 9810024`）并替换主程序 `erdtree_tower_preview_v145.dll`。由于启动器创意工坊仅允许往 `plugins/` 目录写入单 DLL 插件，请直接下载下方一键补丁包安装。
+> 本扩展需要写入 `scene-assets/chr/c0000*.anibnd.dcx`（9 套只狼方向弹刀动作 + 4 套秘传武技动作）、`scene-assets/action/script/c0000.hks`（连弹与方向分支脚本）、`scene-assets/regulation.bin`（通信与连弹特效 `SpEffectParam 9810024..9810030`）并替换主程序 `erdtree_tower_preview_v146.dll`。由于启动器创意工坊仅允许往 `plugins/` 目录写入单 DLL 插件，请直接下载下方一键补丁包安装。
 
-> **适配版本**：黄金树爬塔 `2.6.0 正式版`（`v145` / 加载 `erdtree_tower_preview_v145.dll`）｜艾尔登法环本体 `2.6.x / 2.7.0 / 2.7.1 / 2.7.2.0`。  
+> **当前适配版本**：黄金树爬塔 `2.6.1 正式版`（`v146` / 加载 `erdtree_tower_preview_v146.dll`）。  
 > **职业基底**：纯原版 7 职业（保留原生死瞳 DeadEye），不捆绑额外职业与 Boss 包，可自由搭配工坊里的「赌徒」「调香师」「弱点侦测 & DPS」等轻量插件使用！
 
 基于 tamikip 的黄金树爬塔（Erdtree Tower）：https://github.com/tamikip/erdtree-tower
@@ -16,31 +16,48 @@
 
 ## 下载完整一键补丁包
 
-👉 [**点击下载 `ErdtreeTower-2.6.0-v145-Shadowblade-Sekiro.zip`**](https://github.com/tyh050828/erdtree-tower-shadowblade-sekiro/releases/download/full-patch-2.6.0-v145/ErdtreeTower-2.6.0-v145-Shadowblade-Sekiro.zip)
+- **黄金树爬塔 2.6.1 正式版（v146 · 推荐）**：  
+  👉 [**点击下载 `ErdtreeTower-2.6.1-v146-Shadowblade-Sekiro.zip`**](https://github.com/tyh050828/erdtree-tower-shadowblade-sekiro/releases/download/full-patch-2.6.1-v146/ErdtreeTower-2.6.1-v146-Shadowblade-Sekiro.zip)
+- **历史版本 2.6.0 正式版（v145）**：  
+  [点击下载 `ErdtreeTower-2.6.0-v145-Shadowblade-Sekiro.zip`](https://github.com/tyh050828/erdtree-tower-shadowblade-sekiro/releases/download/full-patch-2.6.0-v145/ErdtreeTower-2.6.0-v145-Shadowblade-Sekiro.zip)
+
+> 也可以直接双击本仓库根目录的 **`一键安装完整原生版.cmd`**，自动联网拉取最新 `2.6.1 (v146)` 完整补丁并完成安装。
+
+---
+
+## v1.1.0 更新日志（适配 2.6.1 v146）
+
+1. **全面适配黄金树爬塔 `2.6.1 (v146)`**：基于上游 `v146` 源码与原版 `regulation.bin` 重新构建，完整保留 `v146` 新增的圣物匣、铭刻特质与骨灰平衡更新。
+2. **修复「一文字」防反判定**：自定义动作 `80722` 现已正式计入防御反击，可正常消耗「剑势」享受增伤并触发防具防反词条。
+3. **修复「秘传·樱舞 / 一文字」多段重复结算**：樱舞三段削韧受控封顶（每段最多 10% / 上限 12，总计上限 30% / 36），一文字每次挥砍最多回复 1 次 45 点精力。
+4. **居合流派武技接入省蓝与纸人耗尽手感**：「苇名十字斩 / 一心」现享受战技省蓝特质与余烬减耗；蓝量不足时仍可释放，但伤害衰减至 65%。
+5. **补齐英文翻译与包体瘦身**：补齐专属余烬与武技英文文本；移除旧版冗余 `payload/` 并改为顶层平铺压缩包，体积减半、解压即见安装脚本。
+6. **自动寻路升级**：安装脚本自动读取 Steam 注册表与各盘 Steam 库路径定位模组目录。
 
 ---
 
 ## 核心重做内容
 
 1. **职业定位与开局配置（仅改原版「影刃」，不影响其他 6 职业）**
-   - **开局武器**：改为**双手持长牙**（自动补足双持力量/灵巧需求，移除原有慈悲短剑、长弓与红棘木盾），开局即可打铁拼刀。
+   - **开局武器**：改为**双手持长牙**（固定「居合」战灰，自动补足双持力量/灵巧需求，移除原有慈悲短剑、长弓与红棘木盾），开局即可打铁拼刀。
    - **武器倾向**：优先偏向刀、短剑、曲剑、钩爪、反手剑、大刀、轻大剑；移除了影刃的旧弓箭余烬池（保留旧存档兼容）。
 2. **只狼式「剑势」战斗机制**
    - **精准弹刀 & 连弹**：常驻精准格挡窗口，弹刀成功自动衔接连弹窗口，可连续高频弹反多段连招。
    - **贴身识破**：贴身垫步闪避来袭攻击触发识破，与弹刀共同削减敌人韧性、回复精力并积攒「剑势」（带独立剑势 HUD 显示）。
    - **强化防反与处决**：剑势强化防御反击与处决伤害；处决成功回复生命、精力与专注，并获得 10 秒 +20% 增伤。
-3. **9 套只狼方向弹刀动作（楔丸弹刀组）**
-   - 完整集成只狼左/右/上方向弹刀及大弹刀动作（`19800..19831 / 19802`），根据来袭方向自动轮播对应弹刀动作，同时完整保留爬塔原有自定义动作（如 `a000_080720`）。
+3. **9 套只狼方向弹刀动作 ＋ 4 套流派武技**
+   - 完整集成只狼左/右/上方向弹刀及大弹刀动作（`19800..19831 / 19802`），根据来袭方向自动轮播对应弹刀动作，同时完整保留爬塔原有自定义动作（`a000_080720`）。
+   - 居合轻击 **「苇名十字斩」**、居合重击 **「一心」**，以及 3 枚影刃专属余烬：**「雾鸦」**、**「一文字」**、**「秘传·樱舞」**。
 
 ---
 
 ## 一键安装与卸载教程
 
-1. **完全关闭《艾尔登法环》与爬塔启动器**，解压 `ErdtreeTower-2.6.0-v145-Shadowblade-Sekiro.zip`。
-2. 打开解压后的 `shadowblade-sekiro-2.6.0-v145-patch` 文件夹（推荐整个放到你的爬塔 `2.6.0 正式版` 模组目录下），双击运行 **`一键安装.cmd`**：
-   - 自动定位含 `erdtree_tower_preview_v145.dll` 的目录（未定位时按提示拖入路径即可）；
+1. **完全关闭《艾尔登法环》与爬塔启动器**，解压 `ErdtreeTower-2.6.1-v146-Shadowblade-Sekiro.zip`。
+2. 双击解压根目录的 **`一键安装.cmd`**：
+   - 自动通过当前目录与 Steam 库路径定位含 `erdtree_tower_preview_v146.dll` 的目录（未定位时按提示拖入路径即可）；
    - 自动将所有将被覆盖的原版文件备份到 `backup-shadowblade-sekiro-orig/`；
-   - 自动同步写入 `erdtree_tower_preview_v145.dll`、`scene-assets/` 及无缝联机运行时 `seamless-entry/runtime/scene-assets/`（若存在）。
+   - 自动同步写入 `erdtree_tower_preview_v146.dll`、`scene-assets/` 及无缝联机运行时 `seamless-entry/runtime/scene-assets/`（若存在）。
 3. **卸载还原**：关闭游戏后双击 **`一键卸载.cmd`**，即可一键还原全部原版文件并清理新增资源。
 4. **注意事项**：
    - 联机游玩时，**房主与全部队友都建议安装同一份补丁**。
